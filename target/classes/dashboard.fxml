@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.projet.syndic.controller.DashboardController">
+   <left>
+      <VBox prefWidth="220.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="SYNDIC PRO" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="30.0" left="10.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Button fx:id="btnDashboard" mnemonicParsing="false" onAction="#showDashboard" styleClass="nav-button, nav-button-active" text="Tableau de bord" />
+            <Button fx:id="btnOwners" mnemonicParsing="false" onAction="#showOwners" styleClass="nav-button" text="Copropriétaires" />
+            <Button fx:id="btnLots" mnemonicParsing="false" onAction="#showLots" styleClass="nav-button" text="Résidences &amp; Lots" />
+            <Button fx:id="btnFinances" mnemonicParsing="false" onAction="#showFinances" styleClass="nav-button" text="Finances &amp; Appels" />
+            <Button fx:id="btnExpenses" mnemonicParsing="false" onAction="#showExpenses" styleClass="nav-button" text="Dépenses" />
+            <Separator opacity="0.2">
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </Separator>
+            <Button fx:id="btnReports" mnemonicParsing="false" onAction="#showReports" styleClass="nav-button" text="Rapports &amp; Exports" />
+            <VBox VBox.vgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleDeconnexion" styleClass="nav-button" text="Se déconnecter" textFill="#ff6b6b" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" styleClass="header">
+               <children>
+                  <Label fx:id="lblPageTitle" text="Tableau de bord" textFill="#2d3436">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                  </Label>
+                  <HBox HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblUserRole" text="Rôle: Administrateur" textFill="#636e72" />
+               </children>
+            </HBox>
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="contentArea" spacing="20.0">
+                     <padding>
+                        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="20.0">
+                           <children>
+                              <VBox prefWidth="250.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="stat-title" text="Trésorerie Totale" />
+                                    <Label fx:id="lblTotalCash" styleClass="stat-label" text="50 000,00 DH" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="250.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="stat-title" text="Taux de Recouvrement" />
+                                    <Label fx:id="lblRecoveryRate" styleClass="stat-label" text="85 %" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="250.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="stat-title" text="Impayés Totaux" />
+                                    <Label fx:id="lblTotalArrears" styleClass="stat-label" text="12 400,00 DH" textFill="#dc3545" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Label text="Dernières Opérations" textFill="#2d3436">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="15.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <VBox fx:id="vboxOperations" spacing="10.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
