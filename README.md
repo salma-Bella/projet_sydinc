@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Gestionnaire de Syndic de Copropriété
 
 Application Java JavaFX de gestion d'une société de syndic pour les résidences en copropriété.
@@ -66,3 +67,6 @@ mvn clean package
 # Pour créer l'archive de déploiement :
 mvn clean package -DskipTests
 ```
+=======
+# projet_sydinc
+>>>>>>> 69e1f34b2a587464dd13e9aa5c5bc08b2b1a30c7
